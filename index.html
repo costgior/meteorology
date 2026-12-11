@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="el" data-type="software" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteology Live: Ζωντανές κάμερες καιρού σε Ελλάδα και Κύπρο</title>
+<meta name="description" content="Δωρεάν εφαρμογή καιρού με 200 ζωντανές κάμερες σε Ελλάδα και Κύπρο, live ραντάρ κεραυνών, δορυφόρους, χάρτες βροχής, χιονιού, ανέμων και θερμοκρασίας θάλασσας.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#07111d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meteology Live: Ο καιρός της Ελλάδας, ζωντανά μέσα από 200 κάμερες">
+<meta property="og:description" content="Δωρεάν εφαρμογή καιρού: κάμερες, ραντάρ, δορυφόροι και χάρτες ανέμων για Ελλάδα και Κύπρο.">
+<meta property="og:image" content="assets/img/photo-f92471292.webp">
+<meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://www.meteology.gr/wp-content/uploads/2014/09/Logo_trans-300x261.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap&subset=greek" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/photo-f92471292.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem('meteology-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})();document.documentElement.classList.add('js','m-enter');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');</script>
+</head>
+<body>
+<!-- deal: kind software · hero photo (film dealt; no film yet) · palette from the client's logo (navy, wave blue, live red) · Commissioner + JetBrains Mono (Greek) · moments liquid-type, iris-opens · effect: Meltemi wind canvas in the hero · Lenis + GSAP -->
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__row">
+    <a class="brand" href="#top" aria-label="Meteology, αρχή σελίδας">
+      <span class="brand__word">meteology</span><span class="brand__tag">LIVE</span>
+    </a>
+    <nav class="nav__links" aria-label="Κύριο μενού">
+      <a href="#kameres">Κάμερες</a>
+      <a href="#efarmogi">Εφαρμογή</a>
+      <a href="#stathmoi">Σταθμοί</a>
+      <a href="#arthra">Άρθρα</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+    </nav>
+    <div class="nav__end">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Φωτεινό θέμα">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8 8 0 1 1 9.8 4a6.5 6.5 0 0 0 10.2 10.2Z"/></svg>
+      </button>
+      <a class="nav__lang" href="https://www.meteology.gr/en/" hreflang="en" lang="en">EN</a>
+      <a class="btn btn--primary btn--sm" href="#lipsi">Κατεβάστε την εφαρμογή</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="nav__toggle-label">Μενού</span><span class="nav__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap menu__list" aria-label="Μενού κινητού">
+      <a href="#kameres">Κάμερες</a>
+      <a href="#efarmogi">Εφαρμογή</a>
+      <a href="#stathmoi">Σταθμοί</a>
+      <a href="#arthra">Άρθρα</a>
+      <a href="#epikoinonia">Επικοινωνία</a>
+      <a href="https://www.meteology.gr/en/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1 · HERO -->
+<section class="hero" id="top" data-enter aria-labelledby="hero-title">
+  <picture class="hero__bg">
+    <img src="assets/img/photo-f92471292.webp" srcset="assets/img/photo-f92471292-500.webp 500w, assets/img/photo-f92471292-960.webp 960w, assets/img/photo-f92471292.webp 1280w" sizes="(max-width: 767px) 330vw, 100vw" width="1280" height="853" alt="Κεραυνοί πέφτουν σε κάμπο κάτω από σκοτεινά σύννεφα καταιγίδας" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
+  </picture>
+  <canvas class="hero__wind" data-meltemi aria-hidden="true"></canvas>
+  <div class="wrap hero__inner">
+    <h1 id="hero-title" class="hero__title" data-hero-title>Ο καιρός της Ελλάδας, ζωντανά μέσα από 200&nbsp;κάμερες</h1>
+    <p class="hero__lead" data-hero-item>Δωρεάν εφαρμογή καιρού για iPhone και Android. Δείτε τον ουρανό όπως είναι αυτή τη στιγμή, σε βουνό, θάλασσα και πόλη, και διαβάστε τι έρχεται με ραντάρ κεραυνών, δορυφόρους και χάρτες ανέμων.</p>
+    <div class="hero__actions" data-hero-item>
+      <a class="btn btn--primary" href="https://apps.apple.com/app/meteology-live/id6748838747" rel="noopener">
+        <iconify-icon icon="simple-icons:apple" aria-hidden="true"></iconify-icon>Λήψη από το App Store
+      </a>
+      <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=com.meteology.livefree" rel="noopener">
+        <iconify-icon icon="logos:google-play-icon" aria-hidden="true"></iconify-icon>Λήψη από το Google Play
+      </a>
+    </div>
+  </div>
+  <div class="wrap hero__hud" data-hero-item>
+    <span class="hud__live"><span class="dot" aria-hidden="true"></span>LIVE 24/7</span>
+    <span class="hud__clock" aria-label="Ώρα Ελλάδας"><span data-clock>--:--:--</span> EET</span>
+    <span class="hud__seed">Πεδίο ανέμου · <span data-seed>—</span></span>
+    <button class="hud__pause" type="button" data-wind-pause aria-pressed="false">Παύση ανέμου</button>
+  </div>
+</section>
+
+<!-- 2 · STATEMENT (moment: liquid-type) -->
+<section class="statement" data-isobars aria-labelledby="statement-title" style="--h:1">
+  <svg class="sr-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="n" data-liquid-noise/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" data-liquid-map/>
+    </filter>
+  </svg>
+  <div class="wrap split statement__grid">
+    <div class="statement__lead">
+      <p class="statement__num" data-liquid aria-hidden="true">200</p>
+      <h2 id="statement-title" class="statement__words"><span class="sr-only">200 </span>κάμερες υψηλής ανάλυσης, ζωντανά όλο το 24ωρο.</h2>
+    </div>
+    <div class="statement__side">
+      <p>Η πρόγνωση λέει τι θα γίνει. Η κάμερα δείχνει τι γίνεται. Πριν ξεκινήσετε για το χιονοδρομικό, το λιμάνι ή τη βόλτα, ρίξτε μια ματιά: χιονίζει; έχει κύμα; πλησιάζει η καταιγίδα;</p>
+      <dl class="facts">
+        <div><dt>Περιοχές με κάμερες</dt><dd>13</dd></div>
+        <div><dt>Μετεωρολογικοί σταθμοί</dt><dd>15</dd></div>
+        <div><dt>Γλώσσες εφαρμογής</dt><dd>7</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · CAMERAS -->
+<section class="cams" id="kameres" data-isobars aria-labelledby="cams-title" style="--h:1">
+  <div class="wrap split cams__grid">
+    <div class="device" aria-hidden="false">
+      <div class="device__screen">
+        <img src="https://www.meteology.gr/wp-content/uploads/2014/10/IMG_5592.jpeg" width="1242" height="1570" alt="Οθόνη της εφαρμογής: χάρτης Ελλάδας με δεκάδες σημάδια LIVE, ένα για κάθε κάμερα" loading="lazy" decoding="async" data-source="client">
+      </div>
+    </div>
+    <div class="cams__text">
+      <h2 id="cams-title" data-words>Από τη Θράκη ως την Κρήτη και την Κύπρο, σε 13 περιοχές</h2>
+      <p class="lead">Ανοίγετε τον χάρτη, πατάτε μια κόκκινη ένδειξη LIVE και βλέπετε την εικόνα εκείνης της στιγμής. Κορυφές, παραλίες, λιμάνια, χιονοδρομικά και πόλεις.</p>
+      <ul class="regions" role="list">
+        <li>Κεντρική Μακεδονία</li><li>Δυτική Μακεδονία</li>
+        <li>Ανατολική Μακεδονία &amp; Θράκη</li><li>Ήπειρος</li>
+        <li>Θεσσαλία</li><li>Στερεά Ελλάδα &amp; Εύβοια</li>
+        <li>Αττική</li><li>Πελοπόννησος</li>
+        <li>Βόρειο Αιγαίο</li><li>Νότιο Αιγαίο</li>
+        <li>Ιόνιο</li><li>Κρήτη</li>
+        <li>Κύπρος</li>
+      </ul>
+      <a class="link-arrow" href="https://www.meteology.gr/live-cameras/">Δείτε τις κάμερες ανά περιοχή <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · PLACES -->
+<section class="places" aria-labelledby="places-title" style="--h:1">
+  <div class="wrap">
+    <div class="places__head split">
+      <h2 id="places-title" data-words>Βουνό, θάλασσα και πόλη κάτω από τον ίδιο ουρανό</h2>
+      <p>Χιόνι στη Φλώρινα, κύμα στη Χαλκιδική, σύννεφα πάνω από τον Θερμαϊκό. Μέσα στην ίδια ώρα ο καιρός αλλάζει από τόπο σε τόπο, και η εφαρμογή σάς τα δείχνει όλα μαζί.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="tile tile--a"><img src="assets/img/photo-f128078978.webp" srcset="assets/img/photo-f128078978-960.webp 960w, assets/img/photo-f128078978.webp 1280w" sizes="(max-width: 767px) 200vw, 60vw" width="1280" height="766" alt="Χιονισμένο νεοκλασικό κτίριο και δέντρα στη Φλώρινα" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"><span class="osd" aria-hidden="true">ΦΛΩΡΙΝΑ</span></figure>
+      <figure class="tile tile--b"><img src="assets/img/photo-f137333260-500.webp" srcset="assets/img/photo-f137333260-500.webp 500w, assets/img/photo-f137333260-960.webp 960w" sizes="(max-width: 767px) 100vw, 25vw" width="960" height="722" alt="Ασβεστολιθικοί βράχοι και δάσος στα Ζαγοροχώρια" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"><span class="osd" aria-hidden="true">ΖΑΓΟΡΟΧΩΡΙΑ</span></figure>
+      <figure class="tile tile--c"><img src="assets/img/photo-f71413670-500.webp" srcset="assets/img/photo-f71413670-500.webp 500w, assets/img/photo-f71413670-960.webp 960w" sizes="(max-width: 767px) 100vw, 25vw" width="960" height="640" alt="Κύματα σκάνε σε βράχια στη Χαλκιδική" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"><span class="osd" aria-hidden="true">ΧΑΛΚΙΔΙΚΗ</span></figure>
+      <figure class="tile tile--d"><img src="assets/img/photo-f112179608-960.webp" srcset="assets/img/photo-f112179608-500.webp 500w, assets/img/photo-f112179608-960.webp 960w, assets/img/photo-f112179608.webp 1280w" sizes="(max-width: 767px) 100vw, 25vw" width="1280" height="853" alt="Ηλιοβασίλεμα με βαριά σύννεφα πάνω από τον Θερμαϊκό" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"><span class="osd" aria-hidden="true">ΘΕΣΣΑΛΟΝΙΚΗ</span></figure>
+      <figure class="tile tile--e"><img src="assets/img/photo-f40205347-500.webp" srcset="assets/img/photo-f40205347-500.webp 500w, assets/img/photo-f40205347-960.webp 960w" sizes="(max-width: 767px) 100vw, 25vw" width="1280" height="853" alt="Λιμάνι νησιού τη νύχτα με φωτισμένα σπίτια" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"><span class="osd" aria-hidden="true">ΙΚΑΡΙΑ</span></figure>
+      <figure class="tile tile--f"><img src="assets/img/photo-f35538660.webp" srcset="assets/img/photo-f35538660-960.webp 960w, assets/img/photo-f35538660.webp 1280w" sizes="(max-width: 767px) 200vw, 60vw" width="1280" height="962" alt="Ορεινό χωριό με κεραμοσκεπές σε πλαγιά με δάσος" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"><span class="osd" aria-hidden="true">ΕΛΑΤΟΧΩΡΙ</span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · APP -->
+<section class="app" id="efarmogi" aria-labelledby="app-title" style="--h:1">
+  <div class="wrap split app__grid">
+    <div class="app__text">
+      <h2 id="app-title" data-words>Ό,τι χρειάζεστε για τον καιρό, σε μία εφαρμογή</h2>
+      <p class="lead">Προγνώσεις για την Ελλάδα και όλο τον κόσμο, μαζί με τα χρήσιμα του δρόμου, της θάλασσας και του βουνού: λιμάνια, καταφύγια, χιονοδρομικά, νοσοκομεία.</p>
+      <div class="modules">
+        <div class="modules__group">
+          <h3><iconify-icon icon="solar:cloud-rain-linear" aria-hidden="true"></iconify-icon>Καιρός</h3>
+          <ul role="list"><li>Χάρτης ανέμων</li><li>Χάρτης βροχής και χιονιού</li><li>Live ραντάρ Ελλάδας</li><li>Κεραυνοί παγκοσμίως</li><li>Φάσεις φεγγαριού</li><li>Ποιότητα αέρα</li></ul>
+        </div>
+        <div class="modules__group">
+          <h3><iconify-icon icon="solar:sailing-boat-linear" aria-hidden="true"></iconify-icon>Θάλασσα</h3>
+          <ul role="list"><li>Θερμοκρασία θάλασσας</li><li>Ράμπες σκαφών</li><li>Σημεία ψαρέματος</li><li>Επιβατικά λιμάνια</li><li>Λιμεναρχεία</li><li>Καταφύγια σκαφών</li></ul>
+        </div>
+        <div class="modules__group">
+          <h3><iconify-icon icon="solar:mountains-linear" aria-hidden="true"></iconify-icon>Βουνό</h3>
+          <ul role="list"><li>Χιονοδρομικά κέντρα</li><li>Ορειβατικά καταφύγια</li><li>Μετεωρολογικοί σταθμοί</li></ul>
+        </div>
+        <div class="modules__group">
+          <h3><iconify-icon icon="solar:shield-check-linear" aria-hidden="true"></iconify-icon>Μετακίνηση και ασφάλεια</h3>
+          <ul role="list"><li>Αεροδρόμια</li><li>Σιδηροδρομικοί σταθμοί</li><li>Νοσοκομεία</li><li>Κλήσεις SOS</li><li>Ράμπες ΑμεΑ σε ακτές</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="app__devices">
+      <div class="device device--back">
+        <div class="device__screen"><img src="https://www.meteology.gr/wp-content/uploads/2014/10/IMG_5589-scaled.jpeg" width="1232" height="2560" alt="Αρχική οθόνη της Meteology LiveCams με το λογότυπο πάνω σε ουρανό με σύννεφα" loading="lazy" decoding="async" data-source="client"></div>
+      </div>
+      <div class="device device--front">
+        <div class="device__screen"><img src="https://www.meteology.gr/wp-content/uploads/2014/10/IMG_5590.jpeg" width="1242" height="2529" alt="Μενού της εφαρμογής: ζωντανές κάμερες ανά χώρα, πρόγνωση, δορυφόροι και ραντάρ" loading="lazy" decoding="async" data-source="client"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · MAPS -->
+<section class="maps" aria-labelledby="maps-title" style="--h:1">
+  <div class="wrap">
+    <div class="maps__head">
+      <h2 id="maps-title" data-words>Χάρτες που ενημερώνονται μόνοι τους</h2>
+      <a class="link-arrow" href="https://www.meteology.gr/periechomena/">Όλα τα περιεχόμενα <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="cards" role="list">
+      <li class="card">
+        <div class="card__media"><img src="https://www.meteology.gr/wp-content/uploads/2014/10/IMG_5599.jpeg" alt="Οθόνη live ραντάρ κεραυνών και καταιγίδων" loading="lazy" decoding="async" data-source="client"></div>
+        <h3>Live ραντάρ κεραυνών</h3>
+        <p>Πού πέφτουν κεραυνοί και προς τα πού κινείται η καταιγίδα, τώρα.</p>
+      </li>
+      <li class="card">
+        <div class="card__media"><img src="https://www.meteology.gr/wp-content/uploads/2014/10/wind.jpg" alt="Οθόνη χάρτη ανέμων με κατεύθυνση και ένταση" loading="lazy" decoding="async" data-source="client"></div>
+        <h3>Χάρτης ανέμων</h3>
+        <p>Κατεύθυνση και ένταση ανέμου, με τέσσερις αυτόματες ενημερώσεις την ημέρα.</p>
+      </li>
+      <li class="card">
+        <div class="card__media"><img src="https://www.meteology.gr/wp-content/uploads/2014/10/rainsnow.jpg" alt="Οθόνη χάρτη βροχής και χιονιού" loading="lazy" decoding="async" data-source="client"></div>
+        <h3>Βροχή και χιόνι</h3>
+        <p>Πού θα βρέξει και πού θα χιονίσει, περιοχή προς περιοχή.</p>
+      </li>
+      <li class="card">
+        <div class="card__media"><img src="https://www.meteology.gr/wp-content/uploads/2014/10/seatemp.jpg" alt="Οθόνη χάρτη θερμοκρασίας θάλασσας" loading="lazy" decoding="async" data-source="client"></div>
+        <h3>Θερμοκρασία θάλασσας</h3>
+        <p>Η θερμοκρασία του νερού, πριν τη βουτιά, το ψάρεμα ή το σκάφος.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 · STATIONS -->
+<section class="stations" id="stathmoi" data-isobars aria-labelledby="stations-title" style="--h:1">
+  <div class="wrap split stations__grid">
+    <div class="stations__text">
+      <h2 id="stations-title" data-words>15 μετεωρολογικοί σταθμοί, από τον Σοχό ως το Ηράκλειο</h2>
+      <p class="lead">Μετρήσεις από σταθμούς σε βουνά, κάμπους και ακτές, για να ξέρετε με αριθμούς ό,τι βλέπετε στην κάμερα.</p>
+      <a class="btn btn--primary" href="https://www.meteology.gr/meteorologikoi-stathmoi/">Δείτε τις μετρήσεις</a>
+      <figure class="stations__photo"><img src="assets/img/photo-f93807686-960.webp" srcset="assets/img/photo-f93807686-500.webp 500w, assets/img/photo-f93807686-960.webp 960w, assets/img/photo-f93807686.webp 1280w" sizes="(max-width: 900px) 100vw, 40vw" width="1280" height="853" alt="Οι βράχοι των Μετεώρων πάνω από δάσος, με καθαρό ουρανό" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+    </div>
+    <ol class="stations__list" role="list">
+      <li><span>Άγιος Αθανάσιος</span></li>
+      <li><span>Άνω Τρίκαλα</span><small>Κορινθία</small></li>
+      <li><span>Ασκός</span><small>Θεσσαλονίκη</small></li>
+      <li><span>Ελευθερούπολη</span><small>Καβάλα</small></li>
+      <li><span>Ηράκλειο</span><small>Κρήτη</small></li>
+      <li><span>Κολχικό</span><small>Αερολέσχη Θεσσαλονίκης</small></li>
+      <li><span>Λουσικά</span><small>Αχαΐα</small></li>
+      <li><span>Μύλοι</span><small>Αργολίδα</small></li>
+      <li><span>Νεραϊδοχώρι</span><small>Τρίκαλα</small></li>
+      <li><span>Ξηροπόταμος</span><small>Θεσσαλονίκη</small></li>
+      <li><span>Ορμύλια</span><small>Χαλκιδική</small></li>
+      <li><span>Πέτρα Ζαγορίου</span><small>Ιωάννινα</small></li>
+      <li><span>Πολυδένδρι</span><small>Λαγκαδάς</small></li>
+      <li><span>Σοχός</span><small>Θεσσαλονίκη</small></li>
+      <li><span>Φάρσαλα</span><small>Λάρισα</small></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 · ARTICLES -->
+<section class="posts" id="arthra" aria-labelledby="posts-title" style="--h:1">
+  <div class="wrap">
+    <div class="maps__head">
+      <h2 id="posts-title" data-words>Άρθρα, εκτιμήσεις και ό,τι συμβαίνει στον ουρανό</h2>
+      <a class="link-arrow" href="https://www.meteology.gr/%ce%b1%cf%81%ce%b8%cf%81%ce%b1-%cf%80%cf%81%ce%bf%ce%b3%ce%bd%cf%89%cf%83%ce%b5%ce%b9%cf%83/">Όλα τα άρθρα <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="post-list" role="list">
+      <li><a class="post" href="https://www.meteology.gr/ektimisi-cheimona-ston-dromo-megalon-kakokairion/">
+        <span class="post__media"><img src="https://www.meteology.gr/wp-content/uploads/2026/11/xwENrerf-1024x522.jpg" alt="" loading="lazy" decoding="async" data-source="client"></span>
+        <time datetime="2026-11-07">7 Νοεμβρίου 2026</time>
+        <h3>Εκτίμηση χειμώνα: στον δρόμο μεγάλων κακοκαιριών</h3>
+      </a></li>
+      <li><a class="post" href="https://www.meteology.gr/klimatiki-allagi-stin-evropi-ti-tha-symvei/">
+        <span class="post__media"><img src="https://www.meteology.gr/wp-content/uploads/2026/10/meteologyamoc-1024x576.jpg" alt="" loading="lazy" decoding="async" data-source="client"></span>
+        <time datetime="2026-10-08">8 Οκτωβρίου 2026</time>
+        <h3>Κλιματική αλλαγή στην Ευρώπη: τι θα συμβεί;</h3>
+      </a></li>
+      <li><a class="post" href="https://www.meteology.gr/posa-chromata-echoun-oi-meteorites-kai-pos-dimiourgountai/">
+        <span class="post__media"><img src="https://www.meteology.gr/wp-content/uploads/2025/10/meteora2-1024x683.jpg" alt="" loading="lazy" decoding="async" data-source="client"></span>
+        <time datetime="2025-10-11">11 Οκτωβρίου 2025</time>
+        <h3>Πόσα χρώματα έχουν οι μετεωρίτες και πώς δημιουργούνται</h3>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · CONTACT -->
+<!-- Sending: set data-endpoint on the form to a form service URL (e.g. Formspree) or the site's own handler.
+     With no endpoint, the form opens the visitor's email app with the message filled in, addressed to infometeology@gmail.com. -->
+<section class="contact" id="epikoinonia" data-isobars aria-labelledby="contact-title" style="--h:1">
+  <div class="wrap split contact__grid">
+    <div class="contact__text">
+      <h2 id="contact-title" data-words>Γράψτε μας για κάμερα, συνεργασία ή πρόβλημα στην εφαρμογή</h2>
+      <p class="lead">Θέλετε κάμερα στο χωριό, στο χιονοδρομικό ή στην επιχείρησή σας; Κάτι στην εφαρμογή δεν δουλεύει όπως περιμένατε; Στείλτε μας μήνυμα από εδώ ή γράψτε μας στο email.</p>
+      <dl class="contact__info">
+        <div><dt>Email</dt><dd><a href="mailto:infometeology@gmail.com">infometeology@gmail.com</a></dd></div>
+        <div><dt>Έδρα</dt><dd>Θεσσαλονίκη</dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/p/Meteology-Application-100063725873767/" rel="noopener">Meteology Application</a></dd></div>
+      </dl>
+    </div>
+    <form class="form" data-contact-form data-endpoint="" data-mailto="infometeology@gmail.com" novalidate>
+      <div class="form__summary" data-form-summary tabindex="-1" hidden></div>
+      <div class="field">
+        <label for="f-name">Όνομα <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+        <p class="field__err" id="f-name-err" data-err></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+        <p class="field__err" id="f-email-err" data-err></p>
+      </div>
+      <div class="field field--full">
+        <label for="f-topic">Θέμα</label>
+        <div class="select">
+          <select id="f-topic" name="topic">
+            <option>Γενική ερώτηση</option>
+            <option>Κάμερα στην περιοχή μου</option>
+            <option>Συνεργασία ή διαφήμιση</option>
+            <option>Πρόβλημα στην εφαρμογή</option>
+          </select>
+        </div>
+      </div>
+      <div class="field field--full">
+        <label for="f-msg">Μήνυμα <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-msg" name="message" rows="5" required minlength="10" aria-describedby="f-msg-err"></textarea>
+        <p class="field__err" id="f-msg-err" data-err></p>
+      </div>
+      <div class="form__foot field--full">
+        <button class="btn btn--primary" type="submit" data-submit>Στείλτε το μήνυμα</button>
+        <p class="form__note">Τα πεδία με <span aria-hidden="true">*</span><span class="sr-only">αστερίσκο</span> είναι υποχρεωτικά.</p>
+      </div>
+      <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 9 · CLOSE (moment: iris-opens) -->
+<section class="close" id="lipsi" aria-labelledby="close-title" data-iris style="--h:1">
+  <div class="close__panel" data-iris-panel>
+    <img class="close__bg" src="assets/img/photo-f44966231-960.webp" srcset="assets/img/photo-f44966231-500.webp 500w, assets/img/photo-f44966231-960.webp 960w, assets/img/photo-f44966231.webp 1280w" sizes="(max-width: 767px) 330vw, 100vw" width="1280" height="853" alt="" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in">
+    <div class="close__inner" data-iris-content>
+      <h2 id="close-title">Ο ουρανός της Ελλάδας στην τσέπη σας. Δωρεάν.</h2>
+      <p class="lead">Κατεβάστε τη Meteology Live για iPhone ή Android, σε 7 γλώσσες. Στο Facebook μάς ακολουθούν 60 χιλ. στη σελίδα της εφαρμογής και 70 χιλ. στη σελίδα ειδήσεων και καιρού.</p>
+      <p class="press">Στην ΕΡΤ3: <a href="https://www.ertnews.gr/roi-idiseon/meteology-livecams-mia-prototypi-efarmogi-gia-ti-meleti-ton-kairikon-fainomenon/" rel="noopener">«Meteology LiveCams: Μία πρωτότυπη εφαρμογή για τη μελέτη των καιρικών φαινομένων»</a>, 26.01.2022</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="https://apps.apple.com/app/meteology-live/id6748838747" rel="noopener"><iconify-icon icon="simple-icons:apple" aria-hidden="true"></iconify-icon>App Store</a>
+        <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=com.meteology.livefree" rel="noopener"><iconify-icon icon="logos:google-play-icon" aria-hidden="true"></iconify-icon>Google Play</a>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 10 · FOOTER -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img class="footer__logo" src="https://www.meteology.gr/wp-content/uploads/2014/09/Logo_trans-300x261.png" width="300" height="261" alt="Meteology LiveCams" loading="lazy">
+      <p>Ζωντανές κάμερες, χάρτες και προγνώσεις καιρού. Από τη Θεσσαλονίκη.</p>
+    </div>
+    <div>
+      <p class="footer__h">Επικοινωνία</p>
+      <ul role="list" class="footer__list">
+        <li><a href="mailto:infometeology@gmail.com">infometeology@gmail.com</a></li>
+        <li>Θεσσαλονίκη</li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__h">Ακολουθήστε</p>
+      <ul role="list" class="footer__list">
+        <li><a href="https://www.facebook.com/p/Meteology-Application-100063725873767/" rel="noopener">Meteology Application · Facebook</a></li>
+        <li><a href="https://www.facebook.com/meteology/" rel="noopener">Ειδήσεις, Γεγονότα, Καιρός · Facebook</a></li>
+        <li><a href="https://www.instagram.com/meteology.gr/" rel="noopener">@meteology.gr · Instagram</a></li>
+        <li><a href="https://www.instagram.com/efitzouma/" rel="noopener">Έφη Τζούμα · Instagram</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__h">Σελίδες</p>
+      <ul role="list" class="footer__list">
+        <li><a href="https://www.meteology.gr/periechomena/">Περιεχόμενα εφαρμογής</a></li>
+        <li><a href="https://www.meteology.gr/live-cameras/">Κάμερες καιρού</a></li>
+        <li><a href="https://www.meteology.gr/terms-and-conditions/">Όροι χρήσης</a></li>
+        <li><a href="https://www.meteology.gr/en/" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <p>© 2026 Meteology</p>
+    <p><a class="credits" href="credits.html">Φωτογραφίες από το Wikimedia Commons (με περικοπή)</a></p>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" data-to-top aria-label="Επιστροφή στην αρχή της σελίδας">
+  <svg class="to-top__progress" viewBox="0 0 56 56" aria-hidden="true"><circle class="to-top__track" cx="28" cy="28" r="25"/><circle class="to-top__ring" cx="28" cy="28" r="25" pathLength="1" data-to-top-ring/></svg>
+  <svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5V5.5M6.5 11 12 5.5 17.5 11"/></svg>
+</a>
+
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/meltemi.js" defer></script>
+<script src="js/isobars.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
